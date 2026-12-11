@@ -60,12 +60,12 @@ _PLACEHOLDERS = {
 # `.env.example` documents the two credentialled URLs the way the vendor
 # documents them, with the parts you fill in written in braces:
 #
-#     ws://{login}-zone-scraping_browser-country-de-pid-{profileId}:{password}@…
+#     ws://{login}-country-de-pid-{profileId}:{password}@…
 #     http://{user}:{password}@eu.proxy.2captcha.com:2334
 #
 # A literal-only check reported both of those as CONFIGURED, so `cp
 # .env.example .env` followed by a run connected to cb.2captcha.com with the
-# string `{login}-zone-…` as its username and got a 401 — a confusing failure
+# string `{login}-country-…` as its username and got a 401 — a confusing failure
 # a long way from its cause, which is precisely what the credential rule
 # exists to prevent. Any `{…}` left in a value means the line was never
 # filled in.
