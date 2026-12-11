@@ -90,7 +90,7 @@ it is recoverable. In order:
 
 1. **Rotate the key** in the 2Captcha dashboard. Do this first — it invalidates
    the leaked value immediately, whatever else happens.
-2. **Rotate the Scraping Browser zone password** if a full
+2. **Rotate the Scraping Browser password** if a full
    `ws://user:pass@cb.2captcha.com:9222` string was exposed.
 3. Only then worry about the commit or the log. Deleting a commit does not help:
    anything pushed to a public repository should be treated as public

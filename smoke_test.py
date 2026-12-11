@@ -1326,14 +1326,14 @@ def test_env_config():
     # not enough to make that true. This repo documents its two credentialled
     # URLs the way the vendor does, with the parts you fill in in braces:
     #
-    #     ws://{login}-zone-scraping_browser-…-pid-{profileId}:{password}@…
+    #     ws://{login}-country-de-pid-{profileId}:{password}@…
     #     http://{user}:{password}@eu.proxy.2captcha.com:2334
     #
     # Before the brace check existed the loader reported both of those as
     # CONFIGURED, so `cp .env.example .env` and a run connected to
-    # cb.2captcha.com with the string `{login}-zone-…` as its username and
+    # cb.2captcha.com with the string `{login}-…` as its username and
     # got a 401 — a confusing failure a long way from its cause.
-    for raw in ('ws://{login}-zone-scraping_browser-country-de-pid-'
+    for raw in ('ws://{login}-country-de-pid-'
                 '{profileId}:{password}@cb.2captcha.com:9222',
                 'http://{user}:{password}@eu.proxy.2captcha.com:2334',
                 'your_2captcha_api_key_here'):
@@ -1345,6 +1345,22 @@ def test_env_config():
                 _placeholder_reads_unset(
                     "ws://acct1-zone-scraping_browser-country-de-pid-p1:"
                     "secret@cb.2captcha.com:9222") is False)
+    ok &= check("a real endpoint in the dashboard's shape (no -zone-) reads as set",
+                _placeholder_reads_unset(
+                    "ws://acct1-country-de-pid-p1:"
+                    "secret@cb.2captcha.com:9222") is False)
+    # The documented examples show the Browser API endpoint as the dashboard
+    # gives it, LOGIN-country-xx-pid-ID, with no -zone- segment: a reader who
+    # compares a correct endpoint with a -zone- example "fixes" it into a
+    # shape the dashboard never issues.
+    _dash = re.compile(r"ws://\{login\}-country-[a-z]{2}-pid-\{profileId\}:"
+                       r"\{password\}@cb\.2captcha\.com:9222")
+    for doc in (".env.example", "README.md"):
+        text = open(os.path.join(REPO_ROOT, doc), encoding="utf-8").read()
+        shown = re.findall(r"ws://\{login\}[^\s\"'`]*", text)
+        ok &= check("%s shows the Browser API endpoint as the dashboard "
+                    "gives it (no -zone-)" % doc,
+                    bool(shown) and all(_dash.fullmatch(u) for u in shown))
 
     # `--fp-tags` MUST DEFAULT TO ONE OS-FAMILY TAG. It shipped as
     # "Windows,Chrome,Desktop", which the fingerprint API rejects with HTTP

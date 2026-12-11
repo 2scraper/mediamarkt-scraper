@@ -57,6 +57,7 @@ with it, so nobody discovers it from a bill or from a diff.
 
 ### Changed
 
+- Docs: `.env.example`, the README's Scraping Browser example and the placeholder note in `env_config.py` show the Browser API endpoint as the dashboard gives it, `ws://{login}-country-de-pid-{profileId}:{password}@cb.2captcha.com:9222`, without a `-zone-` segment. Nothing in the code required that segment; `smoke_test.py` now checks that a real endpoint in that shape reads as configured and that both examples keep the dashboard's shape.
 - CI only: the offline-checks job runs on `ubuntu-24.04` instead of `ubuntu-latest`, which moved to Ubuntu 26.04, where `actions/setup-python` has no Python 3.9 build. 3.9 stays the supported floor.
 - Docker: the image installs `libatomic1` before Playwright. Recent Playwright releases' Node driver needs it to run `playwright install` at all, and the slim base image does not ship it, so the image build failed.
 - CI only: the canary bills the `MEDIAMARKT_PROXY` exit, so it now runs weekly
